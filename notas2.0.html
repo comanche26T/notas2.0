@@ -1,0 +1,234 @@
+  <!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultados | IA---APLIAR</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --text:#e9eefc;
+      --muted:#a8b3cf;
+      --accent:#4f8cff;
+      --ok:#28c76f;
+      --warn:#ff9f43;
+      --bad:#ea5455;
+      --border:#24305e;
+      --table:#0f1730;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+      background:linear-gradient(180deg,#0b1020 0%, #0f1730 100%);
+      color:var(--text);
+      line-height:1.55;
+    }
+    .wrap{max-width:980px;margin:34px auto;padding:0 16px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:24px;
+      box-shadow:0 10px 25px rgba(0,0,0,.25);
+      margin-bottom:16px;
+    }
+    h1,h2,h3{margin:0 0 10px}
+    h1{font-size:1.9rem}
+    h2{
+      margin-top:18px;
+      font-size:1.25rem;
+      border-bottom:1px solid var(--border);
+      padding-bottom:8px;
+    }
+    .muted{color:var(--muted)}
+    .chips{margin:8px 0 2px}
+    .chip{
+      display:inline-block;
+      background:#1a2450;
+      color:#cfe0ff;
+      border:1px solid #2e407d;
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:.82rem;
+      margin-right:8px;
+      margin-bottom:8px;
+    }
+    .kpis{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+      margin-top:12px;
+    }
+    .kpi{
+      background:#0f1730;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:14px;
+    }
+    .kpi .name{font-size:.9rem;color:var(--muted)}
+    .kpi .val{font-size:1.3rem;font-weight:700;margin-top:4px}
+    .ok{color:var(--ok)}
+    .warn{color:var(--warn)}
+    .bad{color:var(--bad)}
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:12px;
+      background:var(--table);
+      border:1px solid var(--border);
+      border-radius:12px;
+      overflow:hidden;
+    }
+    th,td{
+      padding:10px 12px;
+      border-bottom:1px solid #1c2a57;
+      text-align:left;
+      font-size:.95rem;
+    }
+    th{
+      background:#12204a;
+      color:#dce7ff;
+      font-weight:600;
+    }
+    tr:last-child td{border-bottom:none}
+    .tag{
+      display:inline-block;
+      padding:3px 8px;
+      border-radius:999px;
+      font-size:.78rem;
+      font-weight:600;
+    }
+    .tag.ok{background:rgba(40,199,111,.16);color:#7df0af;border:1px solid rgba(40,199,111,.35)}
+    .tag.bad{background:rgba(234,84,85,.16);color:#ff9ea0;border:1px solid rgba(234,84,85,.35)}
+
+    .console{
+      margin-top:12px;
+      background:#0a0f1f;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px;
+      overflow:auto;
+    }
+    pre{margin:0;white-space:pre-wrap;font-family:Consolas,Menlo,monospace;font-size:.9rem;color:#d7e2ff}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <section class="card">
+      <h1>IA---APLIAR · Resultados de ejecución</h1>
+      <p class="muted">
+        Predicción de Nota Final (Tradicional vs IA) — TensorFlow (sin Keras)
+      </p>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">TensorFlow</span>
+        <span class="chip">Scikit-learn</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Métricas en test</h2>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="name">IA · MAE</div>
+          <div class="val bad">7.244</div>
+        </div>
+        <div class="kpi">
+          <div class="name">IA · RMSE</div>
+          <div class="val bad">7.442</div>
+        </div>
+        <div class="kpi">
+          <div class="name">Tradicional · MAE</div>
+          <div class="val ok">0.260</div>
+        </div>
+        <div class="kpi">
+          <div class="name">Tradicional · RMSE</div>
+          <div class="val ok">0.347</div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:10px">
+        En este ejemplo, el modelo tradicional está ajustando mejor que el modelo IA.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Muestras de test (REAL | TRAD | IA)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Real</th>
+            <th>Tradicional</th>
+            <th>IA</th>
+            <th>Error IA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>8.00</td><td>8.18</td><td>2.07</td><td class="bad">5.93</td></tr>
+          <tr><td>2</td><td>18.20</td><td>17.54</td><td>8.40</td><td class="bad">9.80</td></tr>
+          <tr><td>3</td><td>6.80</td><td>6.74</td><td>1.23</td><td class="bad">5.57</td></tr>
+          <tr><td>4</td><td>9.20</td><td>9.56</td><td>3.03</td><td class="bad">6.17</td></tr>
+          <tr><td>5</td><td>16.20</td><td>16.16</td><td>7.45</td><td class="bad">8.75</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Predicción manual (ejemplo de consola)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Entrada</th>
+            <th>Resultado Tradicional</th>
+            <th>Estado</th>
+            <th>Resultado IA</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Horas=5 · Asistencia=80 · Tareas=70</td>
+            <td>12.20</td>
+            <td><span class="tag ok">APRUEBA</span></td>
+            <td>4.65</td>
+            <td><span class="tag bad">DESAPRUEBA</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="console">
+<pre>========================================
+RESULTADOS EN TEST
+========================================
+IA          -> MAE: 7.244 | RMSE: 7.442
+Tradicional -> MAE: 0.260 | RMSE: 0.347
+
+Muestras test (REAL | TRAD | IA):
+8.00 | 8.18 | 2.07
+18.20 | 17.54 | 8.40
+6.80 | 6.74 | 1.23
+9.20 | 9.56 | 3.03
+16.20 | 16.16 | 7.45
+
+========================================
+PREDICCIÓN MANUAL
+Ingresa datos del alumno
+========================================
+
+Horas de estudio por semana: 5
+Asistencia % (0-100): 80
+Tareas % (0-100): 70
+
+----- RESULTADO -----
+Tradicional: 12.20 -> APRUEBA
+IA         : 4.65 -> DESAPRUEBA</pre>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
+
